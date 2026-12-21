@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="hi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mayank Gautam — www.mayankgautam.com</title>
+  <meta name="description" content="Official editorial publication and video journal of Mayank Gautam (www.mayankgautam.com)." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F5',
+            ink: '#171717',
+            gold: '#A67C37',
+            parchment: '#F2EFE9',
+            hairline: '#E3DDD3'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Noto Sans Devanagari"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #171717;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @keyframes tickerScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 34s linear infinite;
+    }
+
+    .ticker-track.paused {
+      animation-play-state: paused;
+    }
+
+    .editorial-rule {
+      border-color: #E3DDD3;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-ink font-sans selection:bg-gold/20 selection:text-ink">
+
+  <!-- Sticky Minimal Header -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur border-b editorial-rule">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-18 sm:h-20 flex items-center justify-between gap-4 py-3">
+      <a href="#top" class="flex flex-col leading-none group">
+        <span class="font-serif text-xl sm:text-2xl tracking-[0.18em] font-semibold text-ink">
+          MAYANK GAUTAM
+        </span>
+        <span class="text-[11px] tracking-[0.14em] text-gold uppercase mt-1">
+          www.mayankgautam.com
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm text-ink/80">
+        <a href="#feed" class="hover:text-gold transition-colors">Posts</a>
+        <a href="#feed" data-nav-filter="video" class="hover:text-gold transition-colors">Videos</a>
+        <a href="#about" class="hover:text-gold transition-colors">About</a>
+        <button id="openPublishNav" type="button" class="px-4 py-2 rounded-full border border-gold/60 text-ink hover:bg-gold hover:text-ivory transition-colors text-xs uppercase tracking-[0.14em] font-medium">
+          Publish
+        </button>
+      </nav>
+
+      <div class="flex md:hidden items-center gap-2">
+        <button id="openPublishMobile" type="button" class="px-3.5 py-2 rounded-full border border-gold text-xs uppercase tracking-[0.12em] text-ink">
+          Publish
+        </button>
+        <button id="mobileMenuToggle" type="button" aria-label="Toggle navigation" class="p-2 rounded-lg border editorial-rule text-ink">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden border-t editorial-rule bg-ivory px-5 py-4 space-y-3 text-sm">
+      <a href="#feed" class="block py-1 text-ink/85 hover:text-gold">Posts</a>
+      <a href="#feed" data-nav-filter="video" class="block py-1 text-ink/85 hover:text-gold">Videos</a>
+      <a href="#about" class="block py-1 text-ink/85 hover:text-gold">About</a>
+    </div>
+  </header>
+
+  <!-- Disciplined Breaking / Latest News Ticker -->
+  <div id="top" class="bg-parchment border-b editorial-rule">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-11 flex items-center gap-4 overflow-hidden">
+      <span class="shrink-0 text-[11px] uppercase tracking-[0.18em] font-semibold text-gold border-r editorial-rule pr-4">
+        Dispatches • ताज़ा
+      </span>
+      <div class="relative flex-1 overflow-hidden">
+        <div id="tickerTrack" class="ticker-track text-xs sm:text-[13px] text-ink/85">
+          <div id="tickerPrimary" class="flex items-center gap-8 pr-8"></div>
+          <div id="tickerClone" class="flex items-center gap-8 pr-8" aria-hidden="true"></div>
+        </div>
+      </div>
+      <button id="tickerToggle" type="button" aria-label="Pause or play ticker" class="shrink-0 px-2.5 py-1 rounded border editorial-rule text-[11px] uppercase tracking-[0.12em] text-ink/75 hover:text-ink hover:border-gold transition-colors">
+        Pause
+      </button>
+    </div>
+  </div>
+
+  <!-- Editorial Hero -->
+  <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-16 pb-14 sm:pt-24 sm:pb-20 border-b editorial-rule">
+    <div class="max-w-3xl">
+      <p class="text-xs uppercase tracking-[0.22em] text-gold font-medium mb-5">
+        Independent Journalism &amp; Visual Essays • स्वतंत्र पत्रकारिता
+      </p>
+      <h1 class="font-serif text-4xl sm:text-6xl leading-[1.08] font-medium text-ink tracking-tight">
+        Mayank Gautam
+      </h1>
+      <p class="font-serif italic text-xl sm:text-2xl text-ink/75 mt-3">
+        संयमित संवाद, विश्वसनीय रिपोर्टिंग और दृश्य कहानियाँ।
+      </p>
+      <p class="mt-6 text-base sm:text-[17px] leading-relaxed text-ink/75 max-w-2xl">
+        Content creator and independent journalist publishing disciplined dispatches, long-form essays, and original video reports for readers who value clarity over noise.
+      </p>
+      <div class="mt-9 flex flex-wrap items-center gap-4">
+        <button id="openPublishHero" type="button" class="px-6 py-3 rounded-full bg-ink text-ivory text-xs uppercase tracking-[0.16em] font-medium hover:bg-gold transition-colors">
+          Publish Post / Video
+        </button>
+        <a href="#feed" class="px-6 py-3 rounded-full border editorial-rule text-xs uppercase tracking-[0.16em] text-ink/85 hover:border-gold hover:text-gold transition-colors">
+          Explore Edition
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Feed: Filters & Curated Cards -->
+  <main id="feed" class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b editorial-rule">
+      <div>
+        <span class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">
+          Archive • संकलन
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ink mt-1">
+          Latest Posts &amp; Video Dispatches
+        </h2>
+      </div>
+
+      <!-- Type Filter Tabs + Category Filter -->
+      <div class="flex flex-wrap items-center gap-3">
+        <div role="tablist" aria-label="Filter content by type" class="inline-flex rounded-full bg-parchment p-1 border editorial-rule">
+          <button data-type-filter="all" type="button" class="type-tab px-4 py-1.5 rounded-full text-xs uppercase tracking-[0.12em] bg-ink text-ivory">
+            All
+          </button>
+          <button data-type-filter="news" type="button" class="type-tab px-4 py-1.5 rounded-full text-xs uppercase tracking-[0.12em] text-ink/75 hover:text-ink">
+            News / Posts
+          </button>
+          <button data-type-filter="video" type="button" class="type-tab px-4 py-1.5 rounded-full text-xs uppercase tracking-[0.12em] text-ink/75 hover:text-ink">
+            Videos
+          </button>
+        </div>
+
+        <select id="categoryFilter" aria-label="Filter by category" class="px-4 py-2 rounded-full bg-ivory border editorial-rule text-xs uppercase tracking-[0.12em] text-ink focus:outline-none focus:border-gold">
+          <option value="all">All Categories</option>
+          <option value="India & Policy">India &amp; Policy</option>
+          <option value="Culture">Culture</option>
+          <option value="Technology">Technology</option>
+          <option value="Field Notes">Field Notes</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Cards Grid -->
+    <div id="feedGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-10"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16 border editorial-rule rounded-2xl bg-parchment/50 mt-10">
+      <p class="font-serif text-2xl text-ink">कोई प्रविष्टि नहीं मिली।</p>
+      <p class="text-sm text-ink/65 mt-2">फ़िल्टर बदलें या नया लेख / वीडियो प्रकाशित करें।</p>
+    </div>
+  </main>
+
+  <!-- Minimal About & Contact Footer -->
+  <footer id="about" class="bg-parchment border-t editorial-rule">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-18 grid grid-cols-1 md:grid-cols-12 gap-10">
+      <div class="md:col-span-6 space-y-3">
+        <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">About the Desk</p>
+        <h3 class="font-serif text-3xl text-ink">Mayank Gautam</h3>
+        <p class="text-sm leading-relaxed text-ink/75 max-w-md">
+          स्वतंत्र पत्रकारिता और शांत दृश्य कथावाचन के लिए समर्पित व्यक्तिगत मंच। सभी नई पोस्ट और वीडियो इस ब्राउज़र के localStorage में सुरक्षित रहते हैं ताकि आप तुरंत परीक्षण और संपादन कर सकें।
+        </p>
+      </div>
+
+      <div class="md:col-span-3 space-y-2 text-sm">
+        <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold mb-3">Publication</p>
+        <p class="text-ink/85">www.mayankgautam.com</p>
+        <p class="text-ink/65 text-xs">Hindi &amp; English Editorial</p>
+      </div>
+
+      <div class="md:col-span-3 space-y-2 text-sm">
+        <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold mb-3">Contact</p>
+        <a href="mailto:hello@mayankgautam.com" class="block text-ink hover:text-gold transition-colors">
+          hello@mayankgautam.com
+        </a>
+        <button id="resetDemoBtn" type="button" class="text-xs text-ink/60 hover:text-ink underline underline-offset-4 pt-2">
+          Restore Default Dispatches
+        </button>
+      </div>
+    </div>
+    <div class="border-t editorial-rule">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ink/60">
+        <span>© 2026 Mayank Gautam • www.mayankgautam.com</span>
+        <span>Disciplined Editorial Edition</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Publish Post / Video Modal -->
+  <div id="publishModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/55 backdrop-blur-[2px] p-4" role="dialog" aria-modal="true" aria-labelledby="publishModalTitle">
+    <div class="bg-ivory border editorial-rule rounded-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-5 border-b editorial-rule">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.2em] text-gold font-semibold">Editorial Desk</p>
+          <h3 id="publishModalTitle" class="font-serif text-2xl text-ink">Publish Post or Video</h3>
+        </div>
+        <button id="closePublishModal" type="button" aria-label="Close publish modal" class="p-2 rounded-lg border editorial-rule text-ink/70 hover:text-ink">
+          ✕
+        </button>
+      </div>
+
+      <form id="publishForm" class="p-6 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="entryType" class="block text-xs uppercase tracking-[0.12em] text-ink/75 mb-1.5">Format</label>
+            <select id="entryType" class="w-full px-3.5 py-2.5 rounded-lg bg-parchment border editorial-rule text-sm text-ink focus:outline-none focus:border-gold">
+              <option value="news">News / Text Post</option>
+              <option value="video">Video Dispatch</option>
+            </select>
+          </div>
+          <div>
+            <label for="entryCategory" class="block text-xs uppercase tracking-[0.12em] text-ink/75 mb-1.5">Category</label>
+            <select id="entryCategory" class="w-full px-3.5 py-2.5 rounded-lg bg-parchment border editorial-rule text-sm text-ink focus:outline-none focus:border-gold">
+              <option value="India & Policy">India &amp; Policy</option>
+              <option value="Culture">Culture</option>
+              <option value="Technology">Technology</option>
+              <option value="Field Notes">Field Notes</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="entryTitle" class="block text-xs uppercase tracking-[0.12em] text-ink/75 mb-1.5">Headline / शीर्षक</label>
+          <input id="entryTitle" type="text" required placeholder="e.g., डिजिटल भारत में स्वतंत्र पत्रकारिता का भविष्य" class="w-full px-3.5 py-2.5 rounded-lg bg-parchment border editorial-rule text-sm text-ink focus:outline-none focus:border-gold" />
+        </div>
+
+        <div>
+          <label for="entrySummary" class="block text-xs uppercase tracking-[0.12em] text-ink/75 mb-1.5">Summary / संक्षिप्त विवरण</label>
+          <textarea id="entrySummary" rows="2" required placeholder="One or two crisp lines summarizing this dispatch..." class="w-full px-3.5 py-2.5 rounded-lg bg-parchment border editorial-rule text-sm text-ink focus:outline-none focus:border-gold"></textarea>
+        </div>
+
+        <div>
+          <label for="entryBody" class="block text-xs uppercase tracking-[0.12em] text-ink/75 mb-1.5">Full Story / Notes</label>
+          <textarea id="entryBody" rows="4" required placeholder="Write your article, report notes, or video transcript..." class="w-full px-3.5 py-2.5 rounded-lg bg-parchment border editorial-rule text-sm text-ink focus:outline-none focus:border-gold"></textarea>
+        </div>
+
+        <!-- Video Options (shown when format is video) -->
+        <div id="videoFields" class="hidden space-y-3 p-4 rounded-xl bg-parchment border editorial-rule">
+          <p class="text-[11px] uppercase tracking-[0.16em] text-gold font-semibold">Video Source</p>
+          <div>
+            <label for="videoUrl" class="block text-xs text-ink/75 mb-1">YouTube / Vimeo / MP4 URL</label>
+            <input id="videoUrl" type="url" placeholder="https://www.youtube.com/watch?v=... or .mp4 link" class="w-full px-3.5 py-2 rounded-lg bg-ivory border editorial-rule text-sm text-ink focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label for="videoFile" class="block text-xs text-ink/75 mb-1">Or Local Video Preview (session preview)</label>
+            <input id="videoFile" type="file" accept="video/*" class="block w-full text-xs text-ink/75 file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border file:editorial-rule file:bg-ivory file:text-ink" />
+          </div>
+        </div>
+
+        <p id="publishFeedback" class="hidden text-xs text-gold font-medium"></p>
+
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button id="cancelPublish" type="button" class="px-5 py-2.5 rounded-full border editorial-rule text-xs uppercase tracking-[0.14em] text-ink/75 hover:text-ink">
+            Cancel
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-full bg-ink text-ivory text-xs uppercase tracking-[0.14em] font-medium hover:bg-gold transition-colors">
+            Publish Now
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Reader / Video Player Modal -->
+  <div id="readerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/60 backdrop-blur-[2px] p-4" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="bg-ivory border editorial-rule rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-5 border-b editorial-rule">
+        <div class="flex items-center gap-3 text-xs uppercase tracking-[0.16em] text-gold font-semibold">
+          <span id="readerCategory"></span>
+          <span>•</span>
+          <span id="readerDate" class="text-ink/60"></span>
+        </div>
+        <button id="closeReaderModal" type="button" aria-label="Close reader" class="p-2 rounded-lg border editorial-rule text-ink/70 hover:text-ink">
+          ✕
+        </button>
+      </div>
+      <div class="p-6 sm:p-8 space-y-5">
+        <h3 id="readerTitle" class="font-serif text-3xl sm:text-4xl text-ink leading-tight"></h3>
+        <p id="readerSummary" class="font-serif italic text-lg text-ink/75"></p>
+        <div id="readerMedia" class="hidden"></div>
+        <div id="readerBody" class="text-sm sm:text-base leading-relaxed text-ink/85 whitespace-pre-line border-t editorial-rule pt-5"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'mayank_gautam_editorial_entries_v1';
+
+    const DEFAULT_ENTRIES = [
+      {
+        id: 'seed-1',
+        type: 'news',
+        category: 'India & Policy',
+        title: 'क्षेत्रीय पत्रकारिता और डिजिटल पाठकों का बदलता भरोसा',
+        summary: 'तेज़ सुर्खियों के दौर में विश्वसनीय संदर्भ और शांत विश्लेषण क्यों फिर केंद्र में आ रहे हैं।',
+        body: 'आज के समाचार चक्र में गति सबसे ऊपर है, लेकिन पाठक अब शोर के बजाय स्पष्टता खोज रहे हैं। स्वतंत्र डेस्क के लिए सबसे बड़ी जिम्मेदारी तथ्यों की पड़ताल, स्थानीय आवाज़ों का सम्मान और बिना सनसनी के पूरा संदर्भ प्रस्तुत करना है।',
+        date: 'Dec 21, 2026',
+        videoUrl: ''
+      },
+      {
+        id: 'seed-2',
+        type: 'video',
+        category: 'Field Notes',
+        title: 'Morning Dispatch: Building a Calm Media Desk',
+        summary: 'A short visual note on independent storytelling, typography, and disciplined publishing.',
+        body: 'Recorded as a reference dispatch for www.mayankgautam.com. Replace this sample link with your own YouTube, Vimeo, or MP4 upload whenever you publish a new video.',
+        date: 'Dec 19, 2026',
+        videoUrl: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ'
+      },
+      {
+        id: 'seed-3',
+        type: 'news',
+        category: 'Technology',
+        title: 'ओपन वेब, कस्टम डोमेन और क्रिएटर्स की दीर्घकालिक पहचान',
+        summary: 'अपना डोमेन (www.mayankgautam.com) रखने से कंटेंट क्रिएटर्स को एल्गोरिदम से परे स्थिरता मिलती है।',
+        body: 'सोशल फ़ीड अस्थायी होते हैं, लेकिन एक अनुशासित वेबसाइट आपका स्थायी अभिलेखागार बनती है। लेख, वीडियो और साक्षात्कार एक ही पते पर संग्रहीत होने से पाठकों के साथ दीर्घकालिक संबंध बनता है।',
+        date: 'Dec 16, 2026',
+        videoUrl: ''
+      },
+      {
+        id: 'seed-4',
+        type: 'video',
+        category: 'Culture',
+        title: 'बनारस के घाटों से: शाम की संपादकीय डायरी',
+        summary: 'शब्द, स्थापत्य और समय के बीच की खामोशी पर एक संक्षिप्त दृश्य टिप्पणी।',
+        body: 'इस वीडियो नोट में हमने दिखाया है कि कैसे साधारण दृश्य और संयमित वर्णन किसी भी कहानी को अधिक स्थायी बना देते हैं।',
+        date: 'Dec 12, 2026',
+        videoUrl: ''
+      }
+    ];
+
+    let entries = loadEntries();
+    let activeTypeFilter = 'all';
+    let activeCategoryFilter = 'all';
+    let localVideoPreviewUrl = '';
+
+    function loadEntries() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_ENTRIES));
+          return [...DEFAULT_ENTRIES];
+        }
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_ENTRIES];
+      } catch (err) {
+        return [...DEFAULT_ENTRIES];
+      }
+    }
+
+    function saveEntries() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      } catch (err) {
+        // Ignore storage quota issues for large local previews
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function parseEmbedUrl(url) {
+      if (!url) return null;
+      const trimmed = url.trim();
+      const ytMatch = trimmed.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      if (ytMatch) {
+        return { kind: 'iframe', src: `https://www.youtube.com/embed/${ytMatch[1]}` };
+      }
+      const vimeoMatch = trimmed.match(/vimeo\.com\/(\d+)/);
+      if (vimeoMatch) {
+        return { kind: 'iframe', src: `https://player.vimeo.com/video/${vimeoMatch[1]}` };
+      }
+      if (trimmed.startsWith('blob:') || /\.(mp4|webm|ogg)(\?|$)/i.test(trimmed)) {
+        return { kind: 'video', src: trimmed };
+      }
+      return null;
+    }
+
+    function renderTicker() {
+      const headlines = entries.slice(0, 6).map(item =>
+        `<button type="button" data-open-id="${escapeHtml(item.id)}" class="hover:text-gold transition-colors whitespace-nowrap">
+          <span class="text-gold mr-1.5">◆</span>${escapeHtml(item.title)}
+        </button>`
+      ).join('');
+      document.getElementById('tickerPrimary').innerHTML = headlines;
+      document.getElementById('tickerClone').innerHTML = headlines;
+    }
+
+    function renderFeed() {
+      const grid = document.getElementById('feedGrid');
+      const empty = document.getElementById('emptyState');
+
+      const filtered = entries.filter(item => {
+        const matchType = activeTypeFilter === 'all' || item.type === activeTypeFilter;
+        const matchCategory = activeCategoryFilter === 'all' || item.category === activeCategoryFilter;
+        return matchType && matchCategory;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(item => {
+        const isVideo = item.type === 'video';
+        return `
+          <article class="group flex flex-col justify-between rounded-2xl bg-parchment/60 border editorial-rule p-6 hover:border-gold/70 transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-[11px] uppercase tracking-[0.16em] mb-4">
+                <span class="text-gold font-semibold">${escapeHtml(item.category)}</span>
+                <span class="px-2.5 py-0.5 rounded-full border editorial-rule text-ink/70 bg-ivory">
+                  ${isVideo ? 'Video' : 'News / Post'}
+                </span>
+              </div>
+
+              ${isVideo ? `
+                <div class="mb-5 rounded-xl bg-ink text-ivory p-5 flex items-center justify-between">
+                  <div>
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-gold">Visual Dispatch</p>
+                    <p class="font-serif text-lg mt-0.5">${item.videoUrl ? 'Media Attached' : 'Editorial Video Note'}</p>
+                  </div>
+                  <span class="w-10 h-10 rounded-full border border-gold/60 flex items-center justify-center text-gold text-xs">▶</span>
+                </div>
+              ` : ''}
+
+              <h3 class="font-serif text-2xl text-ink leading-snug group-hover:text-gold transition-colors">
+                ${escapeHtml(item.title)}
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-ink/75 line-clamp-3">
+                ${escapeHtml(item.summary)}
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t editorial-rule flex items-center justify-between text-xs">
+              <span class="text-ink/55">${escapeHtml(item.date)}</span>
+              <button type="button" data-open-id="${escapeHtml(item.id)}" class="uppercase tracking-[0.14em] font-medium text-ink hover:text-gold transition-colors">
+                ${isVideo ? 'Watch' : 'Read'} →
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function setTypeFilter(type) {
+      activeTypeFilter = type;
+      document.querySelectorAll('.type-tab').forEach(btn => {
+        const isActive = btn.dataset.typeFilter === type;
+        btn.classList.toggle('bg-ink', isActive);
+        btn.classList.toggle('text-ivory', isActive);
+        btn.classList.toggle('text-ink/75', !isActive);
+      });
+      renderFeed();
+    }
+
+    function openModal(el) {
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(el) {
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function openReader(id) {
+      const item = entries.find(e => e.id === id);
+      if (!item) return;
+
+      document.getElementById('readerCategory').textContent = item.category;
+      document.getElementById('readerDate').textContent = item.date;
+      document.getElementById('readerTitle').textContent = item.title;
+      document.getElementById('readerSummary').textContent = item.summary;
+      document.getElementById('readerBody').textContent = item.body;
+
+      const mediaBox = document.getElementById('readerMedia');
+      mediaBox.innerHTML = '';
+      mediaBox.classList.add('hidden');
+
+      if (item.type === 'video') {
+        const parsed = parseEmbedUrl(item.videoUrl);
+        mediaBox.classList.remove('hidden');
+        if (parsed && parsed.kind === 'iframe') {
+          mediaBox.innerHTML = `<div class="aspect-video rounded-xl overflow-hidden border editorial-rule bg-ink">
+            <iframe src="${escapeHtml(parsed.src)}" class="w-full h-full" allowfullscreen loading="lazy"></iframe>
+          </div>`;
+        } else if (parsed && parsed.kind === 'video') {
+          mediaBox.innerHTML = `<video src="${escapeHtml(parsed.src)}" controls class="w-full rounded-xl border editorial-rule bg-ink"></video>`;
+        } else {
+          mediaBox.innerHTML = `<div class="p-5 rounded-xl bg-parchment border editorial-rule text-sm text-ink/75">
+            No embeddable video URL was attached to this dispatch. Add a YouTube, Vimeo, or MP4 link when publishing.
+          </div>`;
+        }
+      }
+
+      openModal(document.getElementById('readerModal'));
+    }
+
+    // Event Bindings
+    document.querySelectorAll('.type-tab').forEach(btn => {
+      btn.addEventListener('click', () => setTypeFilter(btn.dataset.typeFilter));
+    });
+
+    document.querySelectorAll('[data-nav-filter]').forEach(link => {
+      link.addEventListener('click', () => {
+        setTypeFilter(link.dataset.navFilter);
+        document.getElementById('mobileMenu').classList.add('hidden');
+      });
+    });
+
+    document.getElementById('categoryFilter').addEventListener('change', (e) => {
+      activeCategoryFilter = e.target.value;
+      renderFeed();
+    });
+
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('[data-open-id]');
+      if (trigger) openReader(trigger.dataset.openId);
+    });
+
+    // Ticker toggle
+    const tickerToggle = document.getElementById('tickerToggle');
+    const tickerTrack = document.getElementById('tickerTrack');
+    tickerToggle.addEventListener('click', () => {
+      const paused = tickerTrack.classList.toggle('paused');
+      tickerToggle.textContent = paused ? 'Play' : 'Pause';
+    });
+
+    // Mobile menu
+    document.getElementById('mobileMenuToggle').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    // Publish modal controls
+    const publishModal = document.getElementById('publishModal');
+    ['openPublishNav', 'openPublishMobile', 'openPublishHero'].forEach(id => {
+      document.getElementById(id).addEventListener('click', () => openModal(publishModal));
+    });
+    document.getElementById('closePublishModal').addEventListener('click', () => closeModal(publishModal));
+    document.getElementById('cancelPublish').addEventListener('click', () => closeModal(publishModal));
+
+    const entryType = document.getElementById('entryType');
+    const videoFields = document.getElementById('videoFields');
+    entryType.addEventListener('change', () => {
+      videoFields.classList.toggle('hidden', entryType.value !== 'video');
+    });
+
+    document.getElementById('videoFile').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (file) {
+        localVideoPreviewUrl = URL.createObjectURL(file);
+      }
+    });
+
+    document.getElementById('publishForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const type = entryType.value;
+      const category = document.getElementById('entryCategory').value;
+      const title = document.getElementById('entryTitle').value.trim();
+      const summary = document.getElementById('entrySummary').value.trim();
+      const body = document.getElementById('entryBody').value.trim();
+      const videoUrlInput = document.getElementById('videoUrl').value.trim();
+      const feedback = document.getElementById('publishFeedback');
+
+      if (!title || !summary || !body) return;
+
+      const newEntry = {
+        id: 'entry-' + Date.now(),
+        type,
+        category,
+        title,
+        summary,
+        body,
+        date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+        videoUrl: type === 'video' ? (localVideoPreviewUrl || videoUrlInput) : ''
+      };
+
+      entries = [newEntry, ...entries];
+      saveEntries();
+      renderTicker();
+      renderFeed();
+
+      feedback.textContent = 'Published to your local editorial archive.';
+      feedback.classList.remove('hidden');
+
+      setTimeout(() => {
+        feedback.classList.add('hidden');
+        e.target.reset();
+        localVideoPreviewUrl = '';
+        videoFields.classList.add('hidden');
+        closeModal(publishModal);
+      }, 650);
+    });
+
+    // Reader modal close
+    const readerModal = document.getElementById('readerModal');
+    document.getElementById('closeReaderModal').addEventListener('click', () => closeModal(readerModal));
+    [publishModal, readerModal].forEach(modal => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal(modal);
+      });
+    });
+
+    // Restore defaults
+    document.getElementById('resetDemoBtn').addEventListener('click', () => {
+      entries = [...DEFAULT_ENTRIES];
+      saveEntries();
+      renderTicker();
+      renderFeed();
+    });
+
+    // Initial render
+    renderTicker();
+    renderFeed();
+  </script>
+</body>
+</html>
